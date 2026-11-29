@@ -1,14 +1,14 @@
 import BestPlaceSection from "@/components/organisms/Landing/BestPlaceSection";
 import CategorySection from "@/components/organisms/Landing/CategorySection";
-import HeroSection from "@/components/organisms/Landing/Hersection";
+import HeroSection from "@/components/organisms/Landing/HeroSection";
 import PopularVillasSection from "@/components/organisms/Landing/PopularVillasSection";
 import SpecialOffersSection from "@/components/organisms/Landing/SpecialOffersSection";
 import TestimonialsSection from "@/components/organisms/Landing/TestimonialsSection";
 import WhyChooseUsSection from "@/components/organisms/Landing/WhyChooseUsSection";
 
-export default function HomePage() {
+const HomePage = () => {
   return (
-    <div className="flex flex-col ">
+    <div className="flex flex-col">
       <HeroSection />
       <CategorySection />
       <SpecialOffersSection />
@@ -22,4 +22,6 @@ export default function HomePage() {
       </div>
     </div>
   );
-}
+};
+
+export default HomePage;

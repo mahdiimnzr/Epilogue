@@ -6,6 +6,7 @@ import persian from "react-date-object/calendars/persian";
 import persian_fa from "react-date-object/locales/persian_fa";
 import "react-multi-date-picker/styles/backgrounds/bg-dark.css";
 import { useTheme } from "next-themes";
+import { cn } from "@/lib/utils";
 
 interface IProps {
   label: string;
@@ -13,6 +14,7 @@ interface IProps {
   onChange: (date: DateObject | null) => void;
   minDate?: DateObject;
   maxDate?: DateObject;
+  className?: string;
 }
 
 const ThemedDatePicker: FC<IProps> = ({
@@ -21,11 +23,12 @@ const ThemedDatePicker: FC<IProps> = ({
   onChange,
   minDate,
   maxDate,
+  className,
 }) => {
   const { theme } = useTheme();
 
   return (
-    <div className="min-w-0 w-full sm:w-60">
+    <div className={cn("min-w-0 w-full sm:w-60", className)}>
       <label className="mb-2 block text-base text-default-text font-semibold">
         {label}
       </label>
