@@ -1,16 +1,16 @@
-import React from "react";
 import Image from "next/image";
+import { FC } from "react";
 
 export interface UserProfileBadgeProps {
   name: string;
-  phoneNumber: string;
+  role: string;
   avatarUrl?: string;
   onClick?: () => void;
 }
 
-const UserProfileBadge: React.FC<UserProfileBadgeProps> = ({
+const UserProfileBadge: FC<UserProfileBadgeProps> = ({
   name,
-  phoneNumber,
+  role,
   avatarUrl,
   onClick,
 }) => {
@@ -45,7 +45,11 @@ const UserProfileBadge: React.FC<UserProfileBadgeProps> = ({
         <div className="flex flex-col items-start">
           <span className="text-sm font-bold text-default-text">{name}</span>
           <span className="text-xs font-medium text-gray-400">
-            {phoneNumber}
+            {role === "buyer"
+              ? "خریدار"
+              : role === "seller"
+                ? "فروشنده"
+                : "ادمین"}
           </span>
         </div>
       </div>

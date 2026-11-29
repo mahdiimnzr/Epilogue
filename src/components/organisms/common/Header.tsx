@@ -10,26 +10,14 @@ import {
   Cancel01Icon,
   User02Icon,
 } from "@hugeicons/core-free-icons";
-
 import Button from "@/components/atoms/button/Button";
 import { UserProfileBadge } from "@/components/molecules";
 import HomeLogo from "@/components/atoms/Logo/home-logo";
 import ButtonOnlyIcon from "@/components/atoms/buttonOnlyIcon/buttonOnlyIcon";
-import { getCurrentUserAction } from "@/app/actions/user.actions";
-import { useQuery } from "@tanstack/react-query";
 import ThemeToggle from "@/components/molecules/toggleTheme/toggleTheme";
-
-export interface HeaderUser {
-  name: string;
-  phoneNumber: string;
-  profilePicture?: string;
-}
-
-interface HeaderProps {
-  user?: HeaderUser;
-  onLoginClick?: () => void;
-  onSellerClick?: () => void;
-}
+import { useGetPublicProfile } from "@/hooks/queries/users/useGetPublicProfile";
+import { getCookie } from "@/utils/getCookie";
+import { UserPublicProfile } from "@/core/types/users/user.types";
 
 const navItems = [
   { label: "خانه", href: "/" },
@@ -38,39 +26,34 @@ const navItems = [
   { label: "تماس با ما", href: "/contactUs" },
 ];
 
-export default function Header({
-  user: userProp,
-  onLoginClick,
-  onSellerClick,
-}: HeaderProps) {
+const Header = () => {
   const router = useRouter();
+
+  const [userId, setUserId] = useState<null | string>(null);
   const {
     data: currentUser,
     isPending,
     isLoading,
-  } = useQuery({
-    queryKey: ["currentUser"],
-    queryFn: async () => {
-      const result = await getCurrentUserAction();
-      return result.success ? result.user : null;
-    },
-    staleTime: 5 * 60 * 1000,
-    retry: false,
-    refetchOnWindowFocus: false,
-  });
+  } = useGetPublicProfile(userId);
 
-  const user: HeaderUser | undefined =
-    userProp ??
-    (currentUser
-      ? {
-          name: currentUser.fullName,
-          phoneNumber: currentUser.phoneNumber,
-          profilePicture: currentUser.profilePicture,
-        }
-      : undefined);
+  useEffect(() => {
+    const userId = getCookie("userId");
+    if (!userId) return setUserId(null);
+    setUserId(userId);
+  }, []);
 
-  const isLoggedIn = !!user;
-  const isAuthLoading = (isPending || isLoading) && !userProp;
+  console.log(currentUser);
+  const user: UserPublicProfile | undefined = currentUser
+    ? {
+        id: currentUser.user.id,
+        role: currentUser.user.role,
+        profilePicture: currentUser.user.profilePicture,
+        name: currentUser.user.name,
+      }
+    : undefined;
+
+  const isLoggedIn = !!userId;
+  const isAuthLoading = !!userId && (isPending || isLoading);
 
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -134,8 +117,8 @@ export default function Header({
       return (
         <UserProfileBadge
           name={user.name}
-          phoneNumber={user.phoneNumber}
           avatarUrl={user.profilePicture}
+          role={user.role}
           onClick={() => router.push("/panel/dashboard")}
         />
       );
@@ -143,7 +126,7 @@ export default function Header({
 
     return (
       <Link href="/auth/login">
-        <Button variant="primary" size="sm" onClick={onLoginClick}>
+        <Button variant="primary" size="sm">
           <span className="flex items-center gap-2 whitespace-nowrap">
             <HugeiconsIcon icon={User02Icon} size={20} />
             ورود / ثبت نام
@@ -155,7 +138,7 @@ export default function Header({
 
   const renderSellerButton = () => (
     <Link href="/blogs">
-      <Button variant="primary" size="sm" onClick={onSellerClick}>
+      <Button variant="primary" size="sm">
         <span className="flex items-center gap-2 whitespace-nowrap">
           <HugeiconsIcon icon={Megaphone01Icon} size={24} />
           مهمترین اخبار!
@@ -288,4 +271,6 @@ export default function Header({
       )}
     </>
   );
-}
+};
+
+export default Header;
