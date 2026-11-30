@@ -8,7 +8,7 @@ import WhyChooseUsSection from "@/components/organisms/Landing/WhyChooseUsSectio
 
 const HomePage = () => {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-24">
       <HeroSection />
       <CategorySection />
       <SpecialOffersSection />

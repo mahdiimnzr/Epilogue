@@ -12,10 +12,7 @@ const SectionHeading: React.FC<SectionHeadingProps> = ({
   timeLabel,
 }) => {
   return (
-    <div
-      className="flex flex-col items-center justify-center gap-2 py-4"
-      dir="rtl"
-    >
+    <div className="flex flex-col items-center justify-center gap-2 py-4">
       {(subtitle || timeLabel) && (
         <div className="flex items-center justify-center gap-2">
           {timeLabel && (
@@ -42,7 +39,7 @@ const SectionHeading: React.FC<SectionHeadingProps> = ({
 
           {subtitle && (
             <span
-              className={`text-sm font-bold ${
+              className={`text-[20px] font-bold ${
                 timeLabel ? "text-red-500" : "text-primary-600"
               }`}
             >
@@ -51,8 +48,7 @@ const SectionHeading: React.FC<SectionHeadingProps> = ({
           )}
         </div>
       )}
-
-      <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+      <h2 className="text-[40px] font-semibold text-gray-900 dark:text-white">
         {title}
       </h2>
     </div>

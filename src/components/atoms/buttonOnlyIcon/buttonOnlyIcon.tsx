@@ -2,32 +2,15 @@
 
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
-
 import { cn } from "@/lib/utils";
 import {
-  buttonOnlyIconBase,
   buttonOnlyIconSizeVariants,
   buttonOnlyIconVariants,
 } from "./buttonOnlyIcon.style";
+import type { IButtonOnlyIconProps } from "./buttonOnlyIcon.type";
+import { FC } from "react";
 
-import type {
-  ButtonOnlyIconSize,
-  ButtonOnlyIconVariant,
-  ButtonOnlyIconState,
-} from "./buttonOnlyIcon.type";
-import { MouseEvent } from "react";
-
-type Props = {
-  size?: ButtonOnlyIconSize;
-  variant?: ButtonOnlyIconVariant;
-  state?: ButtonOnlyIconState;
-  onClick?: (e: MouseEvent<HTMLElement>) => void | Promise<void>;
-  children?: React.ReactNode;
-  hasIcon?: boolean;
-  className?: string;
-};
-
-const ButtonOnlyIcon: React.FC<Props> = ({
+const ButtonOnlyIcon: FC<IButtonOnlyIconProps> = ({
   size = "md",
   variant = "primary",
   state = "default",
@@ -35,6 +18,7 @@ const ButtonOnlyIcon: React.FC<Props> = ({
   onClick,
   children,
   className,
+  icon = ArrowLeft01Icon,
 }) => {
   return (
     <button
@@ -42,7 +26,7 @@ const ButtonOnlyIcon: React.FC<Props> = ({
       onClick={onClick}
       disabled={state === "disabled"}
       className={cn(
-        buttonOnlyIconBase,
+        "inline-flex items-center justify-center rounded-full transition-all duration-200 cursor-pointer focus:outline-none",
         buttonOnlyIconSizeVariants[size],
         buttonOnlyIconVariants[variant][state],
         className,
@@ -50,13 +34,12 @@ const ButtonOnlyIcon: React.FC<Props> = ({
     >
       {hasIcon && (
         <HugeiconsIcon
-          icon={ArrowLeft01Icon}
+          icon={icon}
           size={24}
           color="currentColor"
           strokeWidth={1.5}
         />
       )}
-
       {children}
     </button>
   );
