@@ -18,6 +18,7 @@ import ThemeToggle from "@/components/molecules/toggleTheme/toggleTheme";
 import { useGetPublicProfile } from "@/hooks/queries/users/useGetPublicProfile";
 import { getCookie } from "@/utils/getCookie";
 import { UserPublicProfile } from "@/core/types/users/user.types";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   { label: "خانه", href: "/" },
@@ -42,7 +43,6 @@ const Header = () => {
     setUserId(userId);
   }, []);
 
-  console.log(currentUser);
   const user: UserPublicProfile | undefined = currentUser
     ? {
         id: currentUser.user.id,
@@ -126,7 +126,7 @@ const Header = () => {
 
     return (
       <Link href="/auth/login">
-        <Button variant="primary" size="sm">
+        <Button variant="primary" size="md">
           <span className="flex items-center gap-2 whitespace-nowrap">
             <HugeiconsIcon icon={User02Icon} size={20} />
             ورود / ثبت نام
@@ -135,19 +135,6 @@ const Header = () => {
       </Link>
     );
   };
-
-  const renderSellerButton = () => (
-    <Link href="/blogs">
-      <Button variant="primary" size="sm">
-        <span className="flex items-center gap-2 whitespace-nowrap">
-          <HugeiconsIcon icon={Megaphone01Icon} size={24} />
-          مهمترین اخبار!
-        </span>
-      </Button>
-    </Link>
-  );
-
-  const renderThemeButton = () => <ThemeToggle />;
 
   const renderNavItems = (mobile = false) =>
     navItems.map((item) => {
@@ -177,17 +164,12 @@ const Header = () => {
   return (
     <>
       <header
-        className={`
-    z-50 w-full transition-all duration-300
-    ${
-      isScrolled
-        ? "fixed inset-x-0 top-0 bg-white px-4 md:px-20 pt-6 pb-10 shadow-sm dark:bg-neutral-950"
-        : `
-          px-4 py-6 sm:px-6 sm:py-8 lg:px-20
-          ${pathname === "/" ? "absolute inset-x-0 top-0" : "relative"}
-        `
-    }
-  `}
+        className={cn(
+          `z-50 w-full transition-all duration-300`,
+          isScrolled
+            ? "fixed inset-x-0 top-0 bg-white px-4 md:px-20 pt-6 pb-10 shadow-sm dark:bg-neutral-950"
+            : `px-4 py-6 sm:px-6 sm:py-8 lg:px-20 ${pathname === "/" ? "absolute inset-x-0 top-0" : "relative"}`,
+        )}
       >
         <div className="mx-auto flex w-full items-center justify-between gap-3">
           <Link
@@ -198,23 +180,26 @@ const Header = () => {
           >
             <HomeLogo />
           </Link>
-
           <nav
             aria-label="منوی اصلی"
             className="hidden min-w-0 items-center gap-3 rounded-full bg-[#EDEDED] p-2 text-neutral-950 dark:bg-[#272727] dark:text-white min-[1071px]:flex lg:gap-5"
           >
             {renderNavItems()}
-            {renderSellerButton()}
+            <Link href="/blogs">
+              <Button variant="primary" size="sm">
+                <span className="flex items-center gap-2 whitespace-nowrap">
+                  <HugeiconsIcon icon={Megaphone01Icon} size={24} />
+                  مهمترین اخبار!
+                </span>
+              </Button>
+            </Link>
           </nav>
-
           <div className="hidden shrink-0 items-center gap-2 min-[1071px]:flex">
-            {renderThemeButton()}
+            <ThemeToggle />
             {renderAuthAction()}
           </div>
-
           <div className="flex shrink-0 items-center gap-2 min-[1071px]:hidden">
             {renderAuthAction()}
-
             <ButtonOnlyIcon
               size="sm"
               hasIcon={false}
@@ -227,7 +212,6 @@ const Header = () => {
             </ButtonOnlyIcon>
           </div>
         </div>
-
         {isScrolled && (
           <div className="absolute inset-x-0 bottom-0 h-3.5 bg-[#D9D9D9]">
             <div
@@ -253,7 +237,6 @@ const Header = () => {
             >
               <HomeLogo />
             </Link>
-
             <button
               type="button"
               onClick={closeMenu}
@@ -263,7 +246,6 @@ const Header = () => {
               <HugeiconsIcon icon={Cancel01Icon} size={24} />
             </button>
           </div>
-
           <nav aria-label="منوی موبایل" className="flex flex-col gap-3 pt-5">
             {renderNavItems(true)}
           </nav>
