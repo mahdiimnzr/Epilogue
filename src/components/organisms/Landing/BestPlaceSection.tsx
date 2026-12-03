@@ -3,17 +3,18 @@
 import ProductCard from "@/components/molecules/product-card/ProductCard";
 import Button from "@/components/atoms/button/Button";
 import { SectionHeading } from "@/components/molecules";
-import { useHouses } from "@/hooks/queries/houses/useHouses";
 import Link from "next/link";
+import { useGetHouses } from "@/hooks/queries/houses/useGetHouses";
 
-export default function BestPlaceSection() {
-  const { data, isLoading, isError } = useHouses();
+const BestPlaceSection = () => {
+  const { data, isLoading, isError } = useGetHouses(
+    { page: 1, limit: 4 },
+    "BestPlaceList",
+  );
 
   const houses = data?.houses ?? [];
 
-  const bestHouses = houses
-    .filter((house) => Number(house.rating ?? house.rate ?? 0) >= 3.5)
-    .slice(0, 3);
+  const bestHouses = houses.filter((house) => Number(house.rate ?? 0) >= 3.5);
 
   return (
     <section className="w-full overflow-hidden px-4 py-8 md:px-6 md:py-24">
@@ -22,7 +23,6 @@ export default function BestPlaceSection() {
         subtitle="بهترین اقامتگاه ها برای شما"
         timeLabel="2:25:20"
       />
-
       {isLoading ? (
         <p className="mt-8 py-12 text-center text-neutral-500">
           در حال دریافت خانه‌ها...
@@ -76,7 +76,6 @@ export default function BestPlaceSection() {
               </Link>
             ))}
           </div>
-
           <div className="mt-10 flex justify-center">
             <Link href={`/mortgage-rent/`}>
               <Button size="lg" variant="outline">
@@ -88,4 +87,6 @@ export default function BestPlaceSection() {
       )}
     </section>
   );
-}
+};
+
+export default BestPlaceSection;

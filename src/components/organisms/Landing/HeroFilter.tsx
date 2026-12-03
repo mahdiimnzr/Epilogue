@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { HugeiconsIcon, IconSvgElement } from "@hugeicons/react";
 import {
@@ -48,7 +48,7 @@ const guestItems = [
 const toMidnight = (date: DateObject) =>
   new DateObject(date).set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
 
-export default function HeroFilter() {
+const HeroFilter = () => {
   const router = useRouter();
 
   const [mode, setMode] = useState<SearchMode>("reservation");
@@ -107,18 +107,25 @@ export default function HeroFilter() {
   return (
     <div className="w-full">
       <div className="mb-3 flex flex-wrap items-center justify-start gap-2">
-        {searchModes.map((item) => (
-          <Button
-            key={item.value}
-            size="sm"
-            state={mode === item.value ? "default" : "disabled"}
-            variant={mode === item.value ? "primary" : "outline"}
-            onClick={() => setMode(item.value)}
-            startIcon={<HugeiconsIcon icon={item.Icon} className={`size-6`} />}
-            className="px-3! font-semibold cursor-pointer"
-          >
-            {item.label}
-          </Button>
+        {searchModes.map((item, index) => (
+          <Fragment key={index}>
+            <Button
+              key={item.value}
+              size="sm"
+              state={mode === item.value ? "default" : "disabled"}
+              variant={mode === item.value ? "primary" : "outline"}
+              onClick={() => setMode(item.value)}
+              startIcon={
+                <HugeiconsIcon icon={item.Icon} className={`size-6`} />
+              }
+              className="px-3! font-semibold cursor-pointer"
+            >
+              {item.label}
+            </Button>
+            {index !== searchModes.length - 1 ? (
+              <div className="h-4 w-0.5 bg-primary-100 rounded-3xl" />
+            ) : null}
+          </Fragment>
         ))}
       </div>
       <div className="flex w-full flex-col gap-4 rounded-[28px] bg-default-white p-4 shadow-lgm lg:flex-row lg:items-end lg:gap-5 lg:rounded-[30px] lg:px-5 lg:py-6">
@@ -174,4 +181,6 @@ export default function HeroFilter() {
       </div>
     </div>
   );
-}
+};
+
+export default HeroFilter;

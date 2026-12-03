@@ -7,7 +7,7 @@ import villa2Image from "@/app/assets/Image/Villa2.png";
 import { SectionHeading } from "@/components/molecules";
 import { getLocationsAction } from "@/app/actions/admin/location.actions";
 
-export default function PopularVillasSection() {
+const PopularVillasSection = () => {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["popular-locations"],
     queryFn: () => getLocationsAction({ page: 1, limit: 4 }),
@@ -16,21 +16,21 @@ export default function PopularVillasSection() {
   const locations = data?.data.slice(0, 4) ?? [];
 
   return (
-    <section className="w-full overflow-hidden px-4 py-8 md:px-6 md:pb-24">
+    <section className="flex flex-col gap-10 w-full overflow-hidden px-4 py-8 md:px-6">
       <SectionHeading
         title="اجاره ویلا در محبوب‌ترین مقاصد ایران"
         subtitle="ویلاها را با ما انتخاب کنید"
       />
 
       {isError && (
-        <p className="mt-6 text-center text-sm text-red-500">
+        <p className="text-center text-sm text-red-500">
           {error instanceof Error
             ? error.message
             : "خطا در دریافت اطلاعات مقاصد."}
         </p>
       )}
 
-      <div className="mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-4 lg:gap-4">
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-4 lg:gap-4">
         {isLoading
           ? Array.from({ length: 4 }).map((_, index) => (
               <div
@@ -48,12 +48,13 @@ export default function PopularVillasSection() {
               </div>
             ))}
       </div>
-
-      <div className="mt-10 flex justify-center">
+      <div className="flex justify-center">
         <Button size="lg" variant="outline">
           مشاهده بیشتر
         </Button>
       </div>
     </section>
   );
-}
+};
+
+export default PopularVillasSection;

@@ -9,13 +9,14 @@ import {
   CarParking02Icon,
   User02Icon,
 } from "@hugeicons/core-free-icons";
-
 import { cn } from "@/lib/utils";
 import type { ProductCardProps } from "./product-card.types";
 import ImageFallback from "../ImageFallBack/ImageFallBack";
 import Checkbox from "../../atoms/checkbox/Checkbox";
+import formatPrice from "@/lib/formatters/price";
+import { FC } from "react";
 
-export default function ProductCard({
+const ProductCard: FC<ProductCardProps> = ({
   title,
   address,
   rating,
@@ -34,15 +35,15 @@ export default function ProductCard({
   selectableForCompare,
   isCompared = false,
   onToggleCompare,
-}: ProductCardProps) {
+}) => {
   const isOff = typeof off === "number" && off > 0;
 
   return (
     <article
       dir="rtl"
       className={cn(
-        "w-full overflow-hidden rounded-[28px]",
-        " bg-white border border-gray-200 dark:border-none",
+        "group w-full overflow-hidden rounded-[28px]",
+        "bg-white border border-gray-200 dark:border-none",
         "dark:bg-[#272727] dark:text-white",
         isCompared && "ring-2 ring-[#1e3a8a] dark:ring-blue-400",
         className,
@@ -51,36 +52,34 @@ export default function ProductCard({
     >
       <div
         onClick={onDetailsClick}
-        className="relative aspect-340/230 w-full overflow-hidden bg-natural-200"
+        className="relative aspect-340/210 w-full overflow-hidden bg-natural-200"
       >
-        <div className="relative size-full">
+        <div className="relative size-full max-h-71.5">
           <ImageFallback
             src={slides ? slides[0]?.src : null}
             alt={slides ? slides[0]?.alt : "یافت نشد"}
             fill
-            className="object-cover"
+            className="object-cover transform-[scale(1.2)] group-hover:transform-[scale(1)] transition-all"
             sizes="(min-width: 1024px) 55vw, 100vw"
           />
         </div>
         <div className="absolute right-3 top-3 flex items-center gap-2">
-          <span className="inline-flex items-center justify-center gap-1 rounded-full bg-primary-500 px-2 py-1 text-xs text-white">
-            <span className="text-[14px]  text-white relative top-0.5">
+          <div className="flex items-center gap-1 rounded-full bg-primary-500 px-2 py-1 text-[14px] font-semibold text-white">
+            <span className="text-[14px] text-white mt-1">
               {rating.toFixed(1)}
             </span>
-
             <HugeiconsIcon
               icon={StarIcon}
-              size={21}
-              color="currentColor"
+              className="text-white size-6"
               strokeWidth={1.5}
             />
-          </span>
+          </div>
           {isOff && (
-            <span className="rounded-full  bg-red-600 px-2 py-1 text-[14px]  text-white">
-              <span className="text-[14px]  text-white relative top-0.5">
-                %{off}
+            <div className="rounded-full bg-red-600 p-2 mt-1">
+              <span className="text-[14px] font-semibold text-white">
+                %{off.toFixed(0)}
               </span>
-            </span>
+            </div>
           )}
         </div>
 
@@ -103,11 +102,13 @@ export default function ProductCard({
         )}
 
         <div className="absolute inset-x-3 bottom-3 flex items-center gap-1 text-right text-[16px] text-white">
-          <HugeiconsIcon icon={Location01Icon} size={24} color="currentColor" />
-          <span className="line-clamp-1">{address}</span>
+          <HugeiconsIcon icon={Location01Icon} className="size-6 text-white" />
+          <span className="line-clamp-1 text-base font-medium text-white">
+            {address}
+          </span>
         </div>
       </div>
-      <div className="flex flex-col gap-3 p-5">
+      <div className="flex flex-col gap-3 px-4 py-5">
         <h3 className="line-clamp-1 text-[24px] font-bold">{title}</h3>
         <div className="flex flex-wrap items-center  gap-3 gap-y-2  text-[16px] text-[#a6a6a6] dark:text-natural-300">
           <span className="inline-flex items-center gap-1 whitespace-nowrap">
@@ -129,19 +130,22 @@ export default function ProductCard({
             پارکینگ
           </span>
         </div>
-        <div className="flex min-h-13.5 items-center justify-between gap-3 rounded-2xl bg-gray-100 px-3 py-3 dark:bg-[#353535] dark:text-white">
+        <div className="flex min-h-13.5 items-center justify-center line-clamp-1  gap-3 rounded-2xl bg-gray-100 px-3 py-3 dark:bg-[#353535] dark:text-white">
           {isOff ? (
             <>
               {originalPrice && (
                 <span className="relative shrink-0 text-[16px] text-red-500">
-                  {originalPrice} تومان
+                  {formatPrice(Number(originalPrice))} تومان
                   <span className="absolute left-0 top-1/2 h-px w-full rotate-[-8deg] bg-red-500" />
                 </span>
               )}
               <p className="text-[#a6a6a6]">|</p>
 
               <div className="flex flex-wrap items-center gap-2 text-sm font-bold ">
-                <span className="text-[16px]">{pricePerNight} ت </span>/
+                <span className="text-[16px]">
+                  {formatPrice(Number(pricePerNight))} ت{" "}
+                </span>
+                /
                 <span className="text-[14px] font-normal text-[#a6a6a6] dark:text-natural-300">
                   هر شب
                 </span>
@@ -153,7 +157,10 @@ export default function ProductCard({
                 اجاره ماهیانه:
               </span>
               <div className="flex flex-wrap items-center gap-2 text-sm font-bold ">
-                <span className="text-[16px] font-bold">{monthlyRent} ت</span>/
+                <span className="text-[16px] font-bold">
+                  {formatPrice(Number(monthlyRent))} ت
+                </span>
+                /
                 <span className="text-[14px] font-normal text-[#a6a6a6] dark:text-natural-300">
                   هر شب
                 </span>
@@ -164,4 +171,6 @@ export default function ProductCard({
       </div>
     </article>
   );
-}
+};
+
+export default ProductCard;
