@@ -8,36 +8,38 @@ import { useGetHouses } from "@/hooks/queries/houses/useGetHouses";
 
 const BestPlaceSection = () => {
   const { data, isLoading, isError } = useGetHouses(
-    { page: 1, limit: 4 },
-    "BestPlaceList",
+    { page: 1, limit: 100 },
+    "LandingHouseList",
   );
 
   const houses = data?.houses ?? [];
 
-  const bestHouses = houses.filter((house) => Number(house.rate ?? 0) >= 3.5);
+  const bestHouses = houses
+    .filter((house) => Number(house.rate ?? 0) >= 3.5)
+    .slice(0, 4);
 
   return (
-    <section className="w-full overflow-hidden px-4 py-8 md:px-6 md:py-24">
+    <section className="w-full overflow-hidden px-4 md:px-6 flex flex-col gap-10">
       <SectionHeading
         title="همه جا با شما هستیم"
         subtitle="بهترین اقامتگاه ها برای شما"
         timeLabel="2:25:20"
       />
       {isLoading ? (
-        <p className="mt-8 py-12 text-center text-neutral-500">
+        <p className="mt-8 text-center text-neutral-500">
           در حال دریافت خانه‌ها...
         </p>
       ) : isError ? (
-        <p className="mt-8 py-12 text-center text-red-500">
+        <p className="mt-8 text-center text-red-500">
           دریافت اطلاعات با خطا مواجه شد.
         </p>
       ) : bestHouses.length === 0 ? (
-        <p className="mt-8 py-12 text-center text-neutral-500">
+        <p className="mt-8 text-center text-neutral-500">
           خانه‌ای با امتیاز ۳.۵ یا بالاتر پیدا نشد.
         </p>
       ) : (
         <>
-          <div className="mt-4 flex flex-col gap-4 md:grid md:grid-cols-3 md:gap-4">
+          <div className="mt-4 flex flex-col gap-4 md:grid md:grid-cols-3 xl:grid-cols-4 md:gap-4">
             {bestHouses.map((house) => (
               <Link key={house.id} href={`/mortgage-rent/${house.id}`}>
                 <div key={house.id} className="w-full min-w-0">

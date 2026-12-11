@@ -9,7 +9,7 @@ import { useGetHouses } from "@/hooks/queries/houses/useGetHouses";
 const SpecialOffersSection = () => {
   const { data, isLoading, isError } = useGetHouses(
     { page: 1, limit: 100 },
-    "SpecialOffersList",
+    "LandingHouseList",
   );
 
   const houses = data?.houses ?? [];
