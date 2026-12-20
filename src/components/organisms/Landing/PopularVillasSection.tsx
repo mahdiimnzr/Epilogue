@@ -14,7 +14,7 @@ const PopularVillasSection = () => {
   });
 
   return (
-    <section className="flex flex-col gap-10 w-full overflow-hidden px-4 py-8 md:px-6">
+    <section className="flex flex-col gap-10 w-full overflow-hidden px-4 md:px-6">
       <SectionHeading
         title="اجاره ویلا در محبوب‌ترین مقاصد ایران"
         subtitle="ویلاها را با ما انتخاب کنید"
@@ -26,7 +26,7 @@ const PopularVillasSection = () => {
             : "خطا در دریافت اطلاعات مقاصد."}
         </p>
       )}
-      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-5 lg:gap-4">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-5 lg:grid-cols-4 sm:grid-cols-2 md:grid-cols-3">
         {isLoading
           ? Array.from({ length: 5 }).map((_, index) => (
               <div

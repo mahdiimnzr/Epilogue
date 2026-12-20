@@ -34,10 +34,10 @@ const WhyChooseUsSection = () => {
         />
       </div>
       <div className="flex flex-col justify-center px-5 py-8 sm:px-8 md:px-10 md:py-12">
-        <h2 className="text-[32px] font-semibold dark:text-white text-neutral-950">
+        <h2 className="md:text-[32px] text-[26px] font-semibold dark:text-white text-neutral-950">
           چرا باید ما را انتخاب کنید
         </h2>
-        <p className="mt-5 text-[18px] w-10/12 font-medium dark:text-[#CDCED6] text-[#80838D]">
+        <p className="mt-5 md:text-[18px] text-[14px] w-10/12 font-medium dark:text-[#CDCED6] text-[#80838D]">
           تیم باتجربه ما در زمینه املاک و مستغلات با سال‌ها سابقه بازار موفق
           سرآمد است. نوآوری، ارائه تصمیمات آگاهانه و نتایج بهینه.
         </p>
@@ -47,10 +47,10 @@ const WhyChooseUsSection = () => {
               key={feature.id}
               className="rounded-[24px] border-l-8 border-[#2948C7] bg-white dark:bg-[#353535] p-4"
             >
-              <h3 className="text-[20px] dark:text-white font-bold text-neutral-950">
+              <h3 className="md:text-[20px] text-base dark:text-white font-bold text-neutral-950">
                 {feature.title}
               </h3>
-              <p className="mt-4 text-base leading-5 dark:text-[#CDCED6] text-[#80838D]">
+              <p className="mt-4 md:text-base text-[14px] leading-5 dark:text-[#CDCED6] text-[#80838D]">
                 {feature.description}
               </p>
             </article>

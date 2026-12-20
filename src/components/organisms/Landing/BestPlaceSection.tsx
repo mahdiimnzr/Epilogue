@@ -39,7 +39,7 @@ const BestPlaceSection = () => {
         </p>
       ) : (
         <>
-          <div className="mt-4 flex flex-col gap-4 md:grid md:grid-cols-3 xl:grid-cols-4 md:gap-4">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-4 sm:grid-cols-2">
             {bestHouses.map((house) => (
               <Link key={house.id} href={`/mortgage-rent/${house.id}`}>
                 <div key={house.id} className="w-full min-w-0">

@@ -52,7 +52,7 @@ const CategoryCard: FC<CategoryCardProps> = ({
       >
         <span
           className={cn(
-            "min-w-0 truncate text-base font-bold text-black dark:text-white",
+            "min-w-0 truncate text-[14px] lg:text-base font-bold text-black dark:text-white",
             titleClassName,
           )}
         >
@@ -63,6 +63,7 @@ const CategoryCard: FC<CategoryCardProps> = ({
           variant={isHovered ? "primary" : "outline"}
           onClick={onClick}
           icon={icon}
+          className="lg:size-12 size-8 min-w-8 min-h-8"
         />
       </div>
     </article>

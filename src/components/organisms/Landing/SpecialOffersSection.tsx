@@ -33,11 +33,11 @@ const SpecialOffersSection = () => {
         </p>
       ) : discountedHouses.length === 0 ? (
         <p className="text-center text-neutral-500">
-          در حال حاضر خانه تخفیف‌داری برای نمایش وجود ندارد.
+          در حال حاضر خانه تخفیف‌ داری برای نمایش وجود ندارد.
         </p>
       ) : (
         <>
-          <div className="mt-4 flex flex-col gap-4 md:grid md:grid-cols-4 md:gap-4">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-4 sm:grid-cols-2">
             {discountedHouses.map((house) => (
               <Link
                 key={house.id}
