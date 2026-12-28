@@ -1,14 +1,11 @@
 "use client";
 
 import type { ButtonProps } from "./button.type";
-import {
-  buttonSizeVariants,
-  buttonVariants,
-  buttonWidthVariants,
-} from "./button.style";
+import { buttonSizeVariants, buttonVariants } from "./button.style";
 import { cn } from "@/lib/utils";
+import { FC } from "react";
 
-const Button = ({
+const Button: FC<ButtonProps> = ({
   children,
   state = "default",
   size = "md",
@@ -20,7 +17,7 @@ const Button = ({
   disabled = false,
   type = "button",
   ...props
-}: ButtonProps) => {
+}) => {
   const isButtonDisabled = disabled || state === "disabled";
   const currentState = isButtonDisabled ? "disabled" : "default";
 
@@ -40,14 +37,13 @@ const Button = ({
   return (
     <button
       type={type}
-      disabled={isButtonDisabled}
+      disabled={disabled}
       className={cn(
         "inline-flex items-center justify-center",
         "rounded-full transition-all duration-300",
         "shrink-0 font-medium whitespace-nowrap",
         dynamicPadding,
         buttonSizeVariants[size],
-        buttonWidthVariants[currentState],
         buttonVariants[variant][currentState],
         className,
       )}
@@ -58,11 +54,9 @@ const Button = ({
           {visibleStartIcon}
         </span>
       )}
-
       <span className="inline-flex items-center justify-center leading-none">
         {children}
       </span>
-
       {visibleEndIcon && (
         <span className="inline-flex shrink-0 items-center justify-center">
           {visibleEndIcon}

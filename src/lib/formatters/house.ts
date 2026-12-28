@@ -54,7 +54,7 @@ const WORD_FA_MAP: Record<string, string> = {
 };
 
 const FA_TO_CATEGORY_MAP: Record<string, string> = Object.fromEntries(
-  Object.entries(CATEGORY_FA_MAP).map(([en, fa]) => [fa, en])
+  Object.entries(CATEGORY_FA_MAP).map(([en, fa]) => [fa, en]),
 );
 
 const YARD_TYPE_FA_MAP: Record<string, string> = {
@@ -69,7 +69,7 @@ const YARD_TYPE_FA_MAP: Record<string, string> = {
 };
 
 const FA_TO_YARD_MAP: Record<string, string> = Object.fromEntries(
-  Object.entries(YARD_TYPE_FA_MAP).map(([en, fa]) => [fa, en])
+  Object.entries(YARD_TYPE_FA_MAP).map(([en, fa]) => [fa, en]),
 );
 
 function normalizeSlugKey(raw: string): string {
@@ -91,7 +91,11 @@ function translateEnglishTokens(raw: string): string {
 
   const translated = words.map((w) => WORD_FA_MAP[w] ?? w);
 
-  if (translated.length === 2 && WORD_FA_MAP[words[0]] && WORD_FA_MAP[words[1]]) {
+  if (
+    translated.length === 2 &&
+    WORD_FA_MAP[words[0]] &&
+    WORD_FA_MAP[words[1]]
+  ) {
     return `${translated[1]} ${translated[0]}`;
   }
 

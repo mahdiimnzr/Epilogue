@@ -1,48 +1,36 @@
-import React from "react";
+import { ClockHour2Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { FC } from "react";
 
-export interface SectionHeadingProps {
+interface SectionHeadingProps {
   title: string;
   subtitle?: string;
   timeLabel?: string;
 }
 
-const SectionHeading: React.FC<SectionHeadingProps> = ({
+const SectionHeading: FC<SectionHeadingProps> = ({
   title,
   subtitle,
   timeLabel,
 }) => {
   return (
-    <div
-      className="flex flex-col items-center justify-center gap-2 py-4"
-      dir="rtl"
-    >
+    <div className="flex flex-col items-center justify-center gap-2 py-4">
       {(subtitle || timeLabel) && (
         <div className="flex items-center justify-center gap-2">
           {timeLabel && (
-            <div className="flex items-center gap-1.5 rounded-full bg-red-500 px-3 py-1 text-xs font-bold text-white shadow-sm">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2.5}
-                stroke="currentColor"
-                className="h-3 w-3"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M15.75 19.5L8.25 12l7.5-7.5"
-                />
-              </svg>
-              <span className="pt-0.5" dir="ltr">
+            <div className="flex items-center gap-2 rounded-full bg-red-500 px-3 py-2 shadow-sm">
+              <span className="text-white lg:text-[14px] text-[12px] font-semibold">
                 {timeLabel}
               </span>
+              <HugeiconsIcon
+                icon={ClockHour2Icon}
+                className="lg:size-5 size-4 text-white"
+              />
             </div>
           )}
-
           {subtitle && (
             <span
-              className={`text-sm font-bold ${
+              className={`lg:text-[20px] text-base font-bold ${
                 timeLabel ? "text-red-500" : "text-primary-600"
               }`}
             >
@@ -51,8 +39,7 @@ const SectionHeading: React.FC<SectionHeadingProps> = ({
           )}
         </div>
       )}
-
-      <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+      <h2 className="lg:text-[40px] text-[20px] font-semibold text-gray-900 dark:text-white">
         {title}
       </h2>
     </div>

@@ -16,7 +16,7 @@ const PLATFORM_FA_MAP: Record<string, string> = {
 };
 
 const FA_TO_PLATFORM_MAP: Record<string, string> = Object.fromEntries(
-  Object.entries(PLATFORM_FA_MAP).map(([en, fa]) => [fa, en])
+  Object.entries(PLATFORM_FA_MAP).map(([en, fa]) => [fa, en]),
 );
 
 export function formatPlatformFa(platform?: string | null): string {

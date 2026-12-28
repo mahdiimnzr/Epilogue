@@ -7,38 +7,34 @@ import villa2Image from "@/app/assets/Image/Villa2.png";
 import { SectionHeading } from "@/components/molecules";
 import { getLocationsAction } from "@/app/actions/admin/location.actions";
 
-export default function PopularVillasSection() {
+const PopularVillasSection = () => {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["popular-locations"],
-    queryFn: () => getLocationsAction({ page: 1, limit: 4 }),
+    queryFn: () => getLocationsAction({ page: 1, limit: 5 }),
   });
 
-  const locations = data?.data.slice(0, 4) ?? [];
-
   return (
-    <section className="w-full overflow-hidden px-4 py-8 md:px-6 md:pb-24">
+    <section className="flex flex-col gap-10 w-full overflow-hidden px-4 md:px-15">
       <SectionHeading
         title="اجاره ویلا در محبوب‌ترین مقاصد ایران"
         subtitle="ویلاها را با ما انتخاب کنید"
       />
-
       {isError && (
-        <p className="mt-6 text-center text-sm text-red-500">
+        <p className="text-center text-sm text-red-500">
           {error instanceof Error
             ? error.message
             : "خطا در دریافت اطلاعات مقاصد."}
         </p>
       )}
-
-      <div className="mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-4 lg:gap-4">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-5 lg:grid-cols-4 sm:grid-cols-2 md:grid-cols-3">
         {isLoading
-          ? Array.from({ length: 4 }).map((_, index) => (
+          ? Array.from({ length: 5 }).map((_, index) => (
               <div
                 key={index}
                 className="h-64 w-full animate-pulse rounded-xl bg-neutral-200"
               />
             ))
-          : locations.map((location) => (
+          : data?.data.map((location) => (
               <div key={location.id} className="w-full min-w-0">
                 <VillaCard
                   image={villa2Image.src}
@@ -48,12 +44,13 @@ export default function PopularVillasSection() {
               </div>
             ))}
       </div>
-
-      <div className="mt-10 flex justify-center">
+      <div className="flex justify-center">
         <Button size="lg" variant="outline">
           مشاهده بیشتر
         </Button>
       </div>
     </section>
   );
-}
+};
+
+export default PopularVillasSection;

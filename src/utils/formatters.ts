@@ -16,18 +16,6 @@ export const formatPersianDate = (dateString?: string | null): string => {
   }).format("D MMMM - YYYY HH:mm");
 };
 
-export const formatPrice = (
-  price: number | string | null | undefined,
-): string => {
-  if (price === null || price === undefined || price === "") return "—";
-
-  const numericPrice = Number(String(price).replace(/[٬,،]/g, ""));
-
-  if (!Number.isFinite(numericPrice)) return "—";
-
-  return new Intl.NumberFormat("fa-IR").format(numericPrice);
-};
-
 export const parseIsoDay = (value?: string | null): Date | null => {
   if (!value) return null;
   const match = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(value);

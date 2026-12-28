@@ -10,26 +10,15 @@ import {
   Cancel01Icon,
   User02Icon,
 } from "@hugeicons/core-free-icons";
-
 import Button from "@/components/atoms/button/Button";
 import { UserProfileBadge } from "@/components/molecules";
 import HomeLogo from "@/components/atoms/Logo/home-logo";
 import ButtonOnlyIcon from "@/components/atoms/buttonOnlyIcon/buttonOnlyIcon";
-import { getCurrentUserAction } from "@/app/actions/user.actions";
-import { useQuery } from "@tanstack/react-query";
 import ThemeToggle from "@/components/molecules/toggleTheme/toggleTheme";
-
-export interface HeaderUser {
-  name: string;
-  phoneNumber: string;
-  profilePicture?: string;
-}
-
-interface HeaderProps {
-  user?: HeaderUser;
-  onLoginClick?: () => void;
-  onSellerClick?: () => void;
-}
+import { useGetPublicProfile } from "@/hooks/queries/users/useGetPublicProfile";
+import { getCookie } from "@/utils/getCookie";
+import { UserPublicProfile } from "@/core/types/users/user.types";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   { label: "خانه", href: "/" },
@@ -38,39 +27,33 @@ const navItems = [
   { label: "تماس با ما", href: "/contactUs" },
 ];
 
-export default function Header({
-  user: userProp,
-  onLoginClick,
-  onSellerClick,
-}: HeaderProps) {
+const Header = () => {
   const router = useRouter();
+
+  const [userId, setUserId] = useState<null | string>(null);
   const {
     data: currentUser,
     isPending,
     isLoading,
-  } = useQuery({
-    queryKey: ["currentUser"],
-    queryFn: async () => {
-      const result = await getCurrentUserAction();
-      return result.success ? result.user : null;
-    },
-    staleTime: 5 * 60 * 1000,
-    retry: false,
-    refetchOnWindowFocus: false,
-  });
+  } = useGetPublicProfile(userId);
 
-  const user: HeaderUser | undefined =
-    userProp ??
-    (currentUser
-      ? {
-          name: currentUser.fullName,
-          phoneNumber: currentUser.phoneNumber,
-          profilePicture: currentUser.profilePicture,
-        }
-      : undefined);
+  useEffect(() => {
+    const userId = getCookie("userId");
+    if (!userId) return setUserId(null);
+    setUserId(userId);
+  }, []);
 
-  const isLoggedIn = !!user;
-  const isAuthLoading = (isPending || isLoading) && !userProp;
+  const user: UserPublicProfile | undefined = currentUser
+    ? {
+        id: currentUser.user.id,
+        role: currentUser.user.role,
+        profilePicture: currentUser.user.profilePicture,
+        name: currentUser.user.name,
+      }
+    : undefined;
+
+  const isLoggedIn = !!userId;
+  const isAuthLoading = !!userId && (isPending || isLoading);
 
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -134,8 +117,8 @@ export default function Header({
       return (
         <UserProfileBadge
           name={user.name}
-          phoneNumber={user.phoneNumber}
           avatarUrl={user.profilePicture}
+          role={user.role}
           onClick={() => router.push("/panel/dashboard")}
         />
       );
@@ -143,7 +126,11 @@ export default function Header({
 
     return (
       <Link href="/auth/login">
-        <Button variant="primary" size="sm" onClick={onLoginClick}>
+        <Button
+          variant="primary"
+          size="md"
+          className="h-10 text-[14px] md:h-12 md:text-[16px]"
+        >
           <span className="flex items-center gap-2 whitespace-nowrap">
             <HugeiconsIcon icon={User02Icon} size={20} />
             ورود / ثبت نام
@@ -152,19 +139,6 @@ export default function Header({
       </Link>
     );
   };
-
-  const renderSellerButton = () => (
-    <Link href="/blogs">
-      <Button variant="primary" size="sm" onClick={onSellerClick}>
-        <span className="flex items-center gap-2 whitespace-nowrap">
-          <HugeiconsIcon icon={Megaphone01Icon} size={24} />
-          مهمترین اخبار!
-        </span>
-      </Button>
-    </Link>
-  );
-
-  const renderThemeButton = () => <ThemeToggle />;
 
   const renderNavItems = (mobile = false) =>
     navItems.map((item) => {
@@ -194,17 +168,12 @@ export default function Header({
   return (
     <>
       <header
-        className={`
-    z-50 w-full transition-all duration-300
-    ${
-      isScrolled
-        ? "fixed inset-x-0 top-0 bg-white px-4 md:px-20 pt-6 pb-10 shadow-sm dark:bg-neutral-950"
-        : `
-          px-4 py-6 sm:px-6 sm:py-8 lg:px-20
-          ${pathname === "/" ? "absolute inset-x-0 top-0" : "relative"}
-        `
-    }
-  `}
+        className={cn(
+          `z-50 w-full transition-all duration-300`,
+          isScrolled
+            ? "fixed inset-x-0 top-0 bg-white px-4 md:px-15 pt-6 pb-10 shadow-sm dark:bg-neutral-950"
+            : `px-4 py-6 sm:px-6 sm:py-8 lg:px-10 ${pathname === "/" ? "absolute inset-x-0 top-0" : "relative"}`,
+        )}
       >
         <div className="mx-auto flex w-full items-center justify-between gap-3">
           <Link
@@ -215,23 +184,26 @@ export default function Header({
           >
             <HomeLogo />
           </Link>
-
           <nav
             aria-label="منوی اصلی"
             className="hidden min-w-0 items-center gap-3 rounded-full bg-[#EDEDED] p-2 text-neutral-950 dark:bg-[#272727] dark:text-white min-[1071px]:flex lg:gap-5"
           >
             {renderNavItems()}
-            {renderSellerButton()}
+            <Link href="/blogs">
+              <Button variant="primary" size="sm">
+                <span className="flex items-center gap-2 whitespace-nowrap">
+                  <HugeiconsIcon icon={Megaphone01Icon} size={24} />
+                  مهمترین اخبار!
+                </span>
+              </Button>
+            </Link>
           </nav>
-
           <div className="hidden shrink-0 items-center gap-2 min-[1071px]:flex">
-            {renderThemeButton()}
+            <ThemeToggle />
             {renderAuthAction()}
           </div>
-
           <div className="flex shrink-0 items-center gap-2 min-[1071px]:hidden">
             {renderAuthAction()}
-
             <ButtonOnlyIcon
               size="sm"
               hasIcon={false}
@@ -244,7 +216,6 @@ export default function Header({
             </ButtonOnlyIcon>
           </div>
         </div>
-
         {isScrolled && (
           <div className="absolute inset-x-0 bottom-0 h-3.5 bg-[#D9D9D9]">
             <div
@@ -270,7 +241,6 @@ export default function Header({
             >
               <HomeLogo />
             </Link>
-
             <button
               type="button"
               onClick={closeMenu}
@@ -280,7 +250,6 @@ export default function Header({
               <HugeiconsIcon icon={Cancel01Icon} size={24} />
             </button>
           </div>
-
           <nav aria-label="منوی موبایل" className="flex flex-col gap-3 pt-5">
             {renderNavItems(true)}
           </nav>
@@ -288,4 +257,6 @@ export default function Header({
       )}
     </>
   );
-}
+};
+
+export default Header;

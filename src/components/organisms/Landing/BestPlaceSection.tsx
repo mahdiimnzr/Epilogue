@@ -3,41 +3,43 @@
 import ProductCard from "@/components/molecules/product-card/ProductCard";
 import Button from "@/components/atoms/button/Button";
 import { SectionHeading } from "@/components/molecules";
-import { useHouses } from "@/hooks/queries/houses/useHouses";
 import Link from "next/link";
+import { useGetHouses } from "@/hooks/queries/houses/useGetHouses";
 
-export default function BestPlaceSection() {
-  const { data, isLoading, isError } = useHouses();
+const BestPlaceSection = () => {
+  const { data, isLoading, isError } = useGetHouses(
+    { page: 1, limit: 100 },
+    "LandingHouseList",
+  );
 
   const houses = data?.houses ?? [];
 
   const bestHouses = houses
-    .filter((house) => Number(house.rating ?? house.rate ?? 0) >= 3.5)
-    .slice(0, 3);
+    .filter((house) => Number(house.rate ?? 0) >= 3.5)
+    .slice(0, 4);
 
   return (
-    <section className="w-full overflow-hidden px-4 py-8 md:px-6 md:py-24">
+    <section className="w-full overflow-hidden px-4 md:px-15 flex flex-col gap-10">
       <SectionHeading
         title="همه جا با شما هستیم"
         subtitle="بهترین اقامتگاه ها برای شما"
         timeLabel="2:25:20"
       />
-
       {isLoading ? (
-        <p className="mt-8 py-12 text-center text-neutral-500">
+        <p className="mt-8 text-center text-neutral-500">
           در حال دریافت خانه‌ها...
         </p>
       ) : isError ? (
-        <p className="mt-8 py-12 text-center text-red-500">
+        <p className="mt-8 text-center text-red-500">
           دریافت اطلاعات با خطا مواجه شد.
         </p>
       ) : bestHouses.length === 0 ? (
-        <p className="mt-8 py-12 text-center text-neutral-500">
+        <p className="mt-8 text-center text-neutral-500">
           خانه‌ای با امتیاز ۳.۵ یا بالاتر پیدا نشد.
         </p>
       ) : (
         <>
-          <div className="mt-4 flex flex-col gap-4 md:grid md:grid-cols-3 md:gap-4">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-4 sm:grid-cols-2">
             {bestHouses.map((house) => (
               <Link key={house.id} href={`/mortgage-rent/${house.id}`}>
                 <div key={house.id} className="w-full min-w-0">
@@ -76,7 +78,6 @@ export default function BestPlaceSection() {
               </Link>
             ))}
           </div>
-
           <div className="mt-10 flex justify-center">
             <Link href={`/mortgage-rent/`}>
               <Button size="lg" variant="outline">
@@ -88,4 +89,6 @@ export default function BestPlaceSection() {
       )}
     </section>
   );
-}
+};
+
+export default BestPlaceSection;
