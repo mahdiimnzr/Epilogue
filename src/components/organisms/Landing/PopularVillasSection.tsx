@@ -14,7 +14,7 @@ const PopularVillasSection = () => {
   });
 
   return (
-    <section className="flex flex-col gap-10 w-full overflow-hidden px-4 md:px-6">
+    <section className="flex flex-col gap-10 w-full overflow-hidden px-4 md:px-15">
       <SectionHeading
         title="اجاره ویلا در محبوب‌ترین مقاصد ایران"
         subtitle="ویلاها را با ما انتخاب کنید"

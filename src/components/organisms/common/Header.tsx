@@ -126,7 +126,11 @@ const Header = () => {
 
     return (
       <Link href="/auth/login">
-        <Button variant="primary" size="md">
+        <Button
+          variant="primary"
+          size="md"
+          className="h-10 text-[14px] md:h-12 md:text-[16px]"
+        >
           <span className="flex items-center gap-2 whitespace-nowrap">
             <HugeiconsIcon icon={User02Icon} size={20} />
             ورود / ثبت نام
@@ -167,8 +171,8 @@ const Header = () => {
         className={cn(
           `z-50 w-full transition-all duration-300`,
           isScrolled
-            ? "fixed inset-x-0 top-0 bg-white px-4 md:px-20 pt-6 pb-10 shadow-sm dark:bg-neutral-950"
-            : `px-4 py-6 sm:px-6 sm:py-8 lg:px-20 ${pathname === "/" ? "absolute inset-x-0 top-0" : "relative"}`,
+            ? "fixed inset-x-0 top-0 bg-white px-4 md:px-15 pt-6 pb-10 shadow-sm dark:bg-neutral-950"
+            : `px-4 py-6 sm:px-6 sm:py-8 lg:px-10 ${pathname === "/" ? "absolute inset-x-0 top-0" : "relative"}`,
         )}
       >
         <div className="mx-auto flex w-full items-center justify-between gap-3">

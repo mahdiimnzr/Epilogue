@@ -19,7 +19,7 @@ const BestPlaceSection = () => {
     .slice(0, 4);
 
   return (
-    <section className="w-full overflow-hidden px-4 md:px-6 flex flex-col gap-10">
+    <section className="w-full overflow-hidden px-4 md:px-15 flex flex-col gap-10">
       <SectionHeading
         title="همه جا با شما هستیم"
         subtitle="بهترین اقامتگاه ها برای شما"

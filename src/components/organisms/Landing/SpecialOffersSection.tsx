@@ -19,7 +19,7 @@ const SpecialOffersSection = () => {
     .slice(0, 4);
 
   return (
-    <section className="flex flex-col gap-10 w-full overflow-hidden px-4 md:px-6">
+    <section className="flex flex-col gap-10 w-full overflow-hidden px-4 md:px-15">
       <SectionHeading
         title="تخفیفات ویژه برای شروع تابستان"
         subtitle="فرصت رو از دست نده"

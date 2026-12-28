@@ -36,7 +36,7 @@ const CategorySection = () => {
                 </div>
               ))}
             </div>
-            <div className="hidden grid-cols-6 gap-3 px-15.75 lg:grid">
+            <div className="hidden grid-cols-6 gap-3 px-15 lg:grid">
               {data?.data.map((category) => (
                 <CategoryCard key={category.id} title={category.name} />
               ))}
